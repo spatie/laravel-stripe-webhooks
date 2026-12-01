@@ -2,7 +2,16 @@
 
 All notable changes to `laravel-stripe-webhooks` will be documented in this file
 
-## [Unreleased](https://github.com/spatie/laravel-stripe-webhooks/compare/3.12.1...HEAD)
+## [Unreleased](https://github.com/spatie/laravel-stripe-webhooks/compare/3.12.2...HEAD)
+
+## [3.12.2](https://github.com/spatie/laravel-stripe-webhooks/compare/3.12.1...3.12.2) - 2026-12-01
+
+### What's Changed
+
+* Test PHP 8.6 alongside PHP 8.5 by @freekmurze in https://github.com/spatie/laravel-stripe-webhooks/pull/204
+* Allow Stripe 23 by @QuentinGab in https://github.com/spatie/laravel-stripe-webhooks/pull/205
+
+**Full Changelog**: https://github.com/spatie/laravel-stripe-webhooks/compare/3.12.1...3.12.2
 
 ## [3.12.1](https://github.com/spatie/laravel-stripe-webhooks/compare/3.12.0...3.12.1) - 2026-10-26
 
