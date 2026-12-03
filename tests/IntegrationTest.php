@@ -2,8 +2,10 @@
 
 namespace Spatie\StripeWebhooks\Tests;
 
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schema;
 use PHPUnit\Framework\Attributes\Test;
 use Spatie\WebhookClient\Models\WebhookCall;
 
@@ -281,5 +283,39 @@ class IntegrationTest extends TestCase
         $this->assertEquals('my.type', WebhookCall::first()->payload['type']);
         Event::assertDispatchedTimes('stripe-webhooks::my.type', 1);
         Event::assertNotDispatched('stripe-webhooks::another.type');
+    }
+
+    #[Test]
+    public function a_request_will_only_be_processed_once_when_using_a_custom_model()
+    {
+        Schema::create('custom_webhook_calls', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->string('name');
+            $table->string('url')->nullable();
+            $table->json('headers')->nullable();
+            $table->json('payload')->nullable();
+            $table->text('exception')->nullable();
+            $table->timestamps();
+        });
+
+        config(['stripe-webhooks.model' => CustomWebhookCall::class]);
+
+        $payload = [
+            'type' => 'my.type',
+            'id' => 'evt_custom_model',
+        ];
+
+        $headers = ['Stripe-Signature' => $this->determineStripeSignature($payload)];
+
+        $this
+            ->postJson('stripe-webhooks', $payload, $headers)
+            ->assertSuccessful();
+
+        $this
+            ->postJson('stripe-webhooks', $payload, $headers)
+            ->assertSuccessful();
+
+        $this->assertCount(1, CustomWebhookCall::where('payload->id', $payload['id'])->get());
+        Event::assertDispatchedTimes('stripe-webhooks::my.type', 1);
     }
 }
