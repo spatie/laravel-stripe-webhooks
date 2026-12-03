@@ -10,6 +10,8 @@ class StripeWebhookProfile implements WebhookProfile
 {
     public function shouldProcess(Request $request): bool
     {
-        return ! WebhookCall::where('name', 'stripe')->where('payload->id', $request->input('id'))->exists();
+        $modelClass = config('stripe-webhooks.model') ?? WebhookCall::class;
+
+        return ! $modelClass::where('name', 'stripe')->where('payload->id', $request->input('id'))->exists();
     }
 }
