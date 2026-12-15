@@ -2,7 +2,18 @@
 
 All notable changes to `laravel-stripe-webhooks` will be documented in this file
 
-## [Unreleased](https://github.com/spatie/laravel-stripe-webhooks/compare/3.12.2...HEAD)
+## [Unreleased](https://github.com/spatie/laravel-stripe-webhooks/compare/3.12.3...HEAD)
+
+## [3.12.3](https://github.com/spatie/laravel-stripe-webhooks/compare/3.12.2...3.12.3) - 2026-12-15
+
+### What's Changed
+
+* Fix duplicate Stripe event detection when using a configured webhook model with a custom table, by @mokshupadhyay in https://github.com/spatie/laravel-stripe-webhooks/pull/206. Retries now check the configured model, matching where incoming webhook calls are stored.
+* Add regression coverage for custom-table retries and distinct events.
+
+No PHP, Laravel, Stripe SDK or other dependency requirements have changed.
+
+**Full Changelog**: https://github.com/spatie/laravel-stripe-webhooks/compare/3.12.2...3.12.3
 
 ## [3.12.2](https://github.com/spatie/laravel-stripe-webhooks/compare/3.12.1...3.12.2) - 2026-12-01
 
