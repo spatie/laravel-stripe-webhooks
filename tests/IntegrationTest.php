@@ -317,5 +317,20 @@ class IntegrationTest extends TestCase
 
         $this->assertCount(1, CustomWebhookCall::where('payload->id', $payload['id'])->get());
         Event::assertDispatchedTimes('stripe-webhooks::my.type', 1);
+
+        $this->assertCount(0, WebhookCall::get());
+        $this->assertInstanceOf(CustomWebhookCall::class, cache('dummyjob'));
+
+        $payload['id'] = 'evt_next_custom_model';
+        $headers = ['Stripe-Signature' => $this->determineStripeSignature($payload)];
+
+        $this->postJson('stripe-webhooks', $payload, $headers)->assertSuccessful();
+
+        $this->assertEquals(
+            ['evt_custom_model', 'evt_next_custom_model'],
+            CustomWebhookCall::orderBy('id')->get()->pluck('payload.id')->all()
+        );
+        Event::assertDispatchedTimes('stripe-webhooks::my.type', 2);
+        $this->assertEquals('evt_next_custom_model', cache('dummyjob')->payload['id']);
     }
 }
